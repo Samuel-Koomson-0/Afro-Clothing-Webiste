@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | The Movement Shop</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        :root {
+            --primary: #000;
+            --secondary: #e63946; /* Red accent */
+            --light: #fff;
+            --gray: #f5f5f5;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--primary);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .slogan {
+            color: var(--secondary);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        
+        .confirmation-card {
+            background: var(--light);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .confirmation-details {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background-color: var(--gray);
+            border-radius: 6px;
+        }
+        
+        .order-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 1px;
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            background-color: var(--primary);
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn:hover {
+            background-color: var(--light);
+            color: var(--secondary);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                margin: 1rem auto;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .confirmation-card {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .confirmation-details {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">AFRO CLOTHING</div>
+            <div class="slogan">Wear your values with purpose</div>
+        </header>
+        
+        <div class="confirmation-card">
+            <h1>Thank You for Your Order!</h1>
+            <p>Your purchase supports our movement and values.</p>
+            
+            <div class="confirmation-details">
+                <p>We've sent a confirmation email with your order details.</p>
+                <p>Your order number is:</p>
+                <p class="order-number" id="order-number"></p>
+            </div>
+            
+            <a href="/index.html" class="btn">Continue Shopping</a>
+        </div>
+    </div>
+
+    <script>
+        // Get order details from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderData = JSON.parse(decodeURIComponent(urlParams.get('order')));
+        
+        // Display order number
+        document.getElementById('order-number').textContent = `ORD-${Date.now()}`;
+        
+        // You could also display order details if available in orderData
+        // For example: orderData.items, orderData.total, etc.
+    </script>
+</body>
+</html>
